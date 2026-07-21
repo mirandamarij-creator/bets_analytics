@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-white to-indigo-50/30;
+  }
+}
+
+@layer components {
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-sm border border-white/80 shadow-sm;
+  }
+  .card-glass-hover {
+    @apply hover:bg-white/90 hover:shadow-md hover:border-indigo-200/50 transition-all duration-300;
+  }
+  .live-dot {
+    @apply inline-block w-2 h-2 rounded-full bg-live animate-live-pulse mr-1.5;
+  }
+  .skeleton-pulse {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+  .badge-gradient {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+  }
+  .btn-ghost {
+    @apply text-gray-600 hover:text-gray-900 hover:bg-gray-100/50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+  }
+  .odds-positive {
+    @apply text-emerald-600 font-medium;
+  }
+  .odds-negative {
+    @apply text-red-600 font-medium;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
