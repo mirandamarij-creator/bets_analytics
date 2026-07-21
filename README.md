@@ -13,9 +13,7 @@ Web app informativa que muestra resultados deportivos en vivo e históricos con 
 
 ## Deportes soportados
 
-- NFL (fútbol americano)
-- NBA (baloncesto)
-- MLB (béisbol)
+- Futbol
 
 ## Arquitectura
 
