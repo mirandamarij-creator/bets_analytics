@@ -12,6 +12,10 @@ export interface ISportsApiClient {
   fetchScoreboard(sport: string, league: string, date?: string): Promise<any>;
 }
 
+export interface IOddsApiClient {
+  fetchOdds(sportKey: string): Promise<any[]>;
+}
+
 export interface ILeagueRepository {
   findLeagueBySlug(slug: string): Promise<any | null>;
   upsertLeague(data: { slug: string; name: string; shortName: string }): Promise<any>;
@@ -38,9 +42,9 @@ export interface IEventRepository {
   getEventWithOdds(eventId: number): Promise<{ event: any; odds: any[] } | null>;
   upsertOdds(data: {
     eventId: number; provider: string;
-    moneylineHome: number | null; moneylineAway: number | null;
-    spreadHome: number | null; spreadAway: number | null;
-    overUnder: number | null;
+    moneylineHome: number | null; moneylineDraw: number | null;
+    moneylineAway: number | null; spreadHome: number | null;
+    spreadAway: number | null; overUnder: number | null;
   }): Promise<void>;
 }
 

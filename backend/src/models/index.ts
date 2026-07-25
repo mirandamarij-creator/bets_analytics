@@ -35,6 +35,7 @@ export interface Odds {
   event_id: number;
   provider: string;
   moneyline_home: number | null;
+  moneyline_draw: number | null;
   moneyline_away: number | null;
   spread_home: number | null;
   spread_away: number | null;
@@ -82,6 +83,7 @@ export interface NormalizedEvent {
 export interface NormalizedOdds {
   provider: string;
   moneylineHome: number | null;
+  moneylineDraw: number | null;
   moneylineAway: number | null;
   spreadHome: number | null;
   spreadAway: number | null;

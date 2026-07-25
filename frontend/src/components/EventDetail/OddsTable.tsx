@@ -29,6 +29,7 @@ export default function OddsTable({ odds }: Props) {
           <tr className="bg-gradient-to-r from-gray-50 to-gray-100/50 border-b border-gray-200">
             <th className="text-left py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Proveedor</th>
             <th className="text-right py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Moneyline Local</th>
+            <th className="text-right py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Empate</th>
             <th className="text-right py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Moneyline Visit.</th>
             <th className="text-right py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Spread</th>
             <th className="text-right py-3.5 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Over/Under</th>
@@ -42,6 +43,9 @@ export default function OddsTable({ odds }: Props) {
               </td>
               <td className={`py-3.5 px-4 text-right font-mono font-medium ${oddsColorClass(odd.moneyline_home)}`}>
                 {formatOdds(odd.moneyline_home)}
+              </td>
+              <td className={`py-3.5 px-4 text-right font-mono font-medium ${oddsColorClass(odd.moneyline_draw)}`}>
+                {formatOdds(odd.moneyline_draw)}
               </td>
               <td className={`py-3.5 px-4 text-right font-mono font-medium ${oddsColorClass(odd.moneyline_away)}`}>
                 {formatOdds(odd.moneyline_away)}

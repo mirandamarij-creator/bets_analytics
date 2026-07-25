@@ -1,6 +1,14 @@
-import { ICacheService, ISportsApiClient, ILeagueRepository, IEventRepository, IScoreboardService } from '../interfaces';
-import { normalizeScoreboard } from '../utils/normalizer';
+import {
+  ICacheService,
+  IEventRepository,
+  ILeagueRepository,
+  IOddsApiClient,
+  IScoreboardService,
+  ISportsApiClient,
+} from '../interfaces';
 import { config } from '../config';
+import { normalizeScoreboard } from '../utils/normalizer';
+import { mergeTheOddsApiOdds } from '../utils/odds-normalizer';
 import { scoreboardCacheKey, eventCacheKey } from './cache.service';
 
 export class EspnService implements IScoreboardService {
@@ -10,6 +18,7 @@ export class EspnService implements IScoreboardService {
     private eventRepo: IEventRepository,
     private espnClient: ISportsApiClient,
     private footballClient?: ISportsApiClient,
+    private oddsClient?: IOddsApiClient,
   ) {}
 
   async getScoreboard(sport: string, league: string, date?: string): Promise<any> {
@@ -36,6 +45,19 @@ export class EspnService implements IScoreboardService {
     }
 
     const normalized = normalizeScoreboard(raw, sport, league);
+    const leagueConfig = config.footballLeagues.find((item) => item.league === league);
+
+    if (this.oddsClient && leagueConfig?.oddsSportKey) {
+      try {
+        const externalOdds = await this.getTheOddsApiData(leagueConfig.oddsSportKey);
+        normalized.events = mergeTheOddsApiOdds(normalized.events, externalOdds);
+      } catch (oddsError) {
+        console.error(
+          `EspnService: The Odds API enrichment failed for ${leagueConfig.oddsSportKey}`,
+          oddsError,
+        );
+      }
+    }
 
     try {
       const leagueRecord = await this.leagueRepo.upsertLeague({
@@ -80,6 +102,7 @@ export class EspnService implements IScoreboardService {
             eventId: eventRecord.id,
             provider: odds.provider,
             moneylineHome: odds.moneylineHome,
+            moneylineDraw: odds.moneylineDraw,
             moneylineAway: odds.moneylineAway,
             spreadHome: odds.spreadHome,
             spreadAway: odds.spreadAway,
@@ -113,6 +136,25 @@ export class EspnService implements IScoreboardService {
     await this.cache.set(cacheKey, detail, config.cacheTtlHistoric);
 
     return detail;
+  }
+
+  private async getTheOddsApiData(sportKey: string): Promise<any[]> {
+    if (!this.oddsClient) return [];
+
+    const cacheKey = [
+      'odds',
+      'the-odds-api',
+      sportKey,
+      config.theOddsApiRegions,
+      config.theOddsApiMarkets,
+    ].join(':');
+
+    const cached = await this.cache.get<any[]>(cacheKey);
+    if (cached) return cached;
+
+    const odds = await this.oddsClient.fetchOdds(sportKey);
+    await this.cache.set(cacheKey, odds, config.theOddsApiCacheTtl);
+    return odds;
   }
 
   private isLive(normalized: any): boolean {
