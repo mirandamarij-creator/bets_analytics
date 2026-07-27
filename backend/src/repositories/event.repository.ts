@@ -90,7 +90,7 @@ export class EventRepository implements IEventRepository {
     if (eventResult.rows.length === 0) return null;
 
     const oddsResult = await this.db.query(
-      `SELECT id, event_id, provider, moneyline_home, moneyline_away,
+      `SELECT id, event_id, provider, moneyline_home, moneyline_draw, moneyline_away,
               spread_home, spread_away, over_under, over_under_line, captured_at
        FROM odds WHERE event_id = $1 ORDER BY captured_at DESC`,
       [eventId]
@@ -101,15 +101,19 @@ export class EventRepository implements IEventRepository {
 
   async upsertOdds(data: {
     eventId: number; provider: string;
-    moneylineHome: number | null; moneylineAway: number | null;
-    spreadHome: number | null; spreadAway: number | null;
+    moneylineHome: number | null; moneylineDraw: number | null;
+    moneylineAway: number | null; spreadHome: number | null;
+    spreadAway: number | null;
     overUnder: number | null;
   }): Promise<void> {
     await this.db.query(
-      `INSERT INTO odds (event_id, provider, moneyline_home, moneyline_away, spread_home, spread_away, over_under, captured_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())`,
-      [data.eventId, data.provider, data.moneylineHome, data.moneylineAway,
-       data.spreadHome, data.spreadAway, data.overUnder]
+      `INSERT INTO odds (
+         event_id, provider, moneyline_home, moneyline_draw, moneyline_away,
+         spread_home, spread_away, over_under, captured_at
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())`,
+      [data.eventId, data.provider, data.moneylineHome, data.moneylineDraw,
+       data.moneylineAway, data.spreadHome, data.spreadAway, data.overUnder]
     );
   }
 }

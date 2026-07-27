@@ -46,6 +46,7 @@ export async function runMigrations(pool: Pool): Promise<void> {
       event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
       provider VARCHAR(100) NOT NULL,
       moneyline_home INTEGER,
+      moneyline_draw INTEGER,
       moneyline_away INTEGER,
       spread_home NUMERIC(5,2),
       spread_away NUMERIC(5,2),
@@ -54,6 +55,8 @@ export async function runMigrations(pool: Pool): Promise<void> {
       captured_at TIMESTAMP NOT NULL DEFAULT NOW()
     );
   `);
+
+  await pool.query(`ALTER TABLE odds ADD COLUMN IF NOT EXISTS moneyline_draw INTEGER;`);
 
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_events_league_id ON events(league_id);`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_events_status ON events(status);`);

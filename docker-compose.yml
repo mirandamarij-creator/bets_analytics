@@ -36,6 +36,13 @@ services:
       ESPN_BASE_URL: https://site.api.espn.com/apis/site/v2/sports
       CACHE_TTL_LIVE: 30
       CACHE_TTL_HISTORIC: 300
+      RAPIDAPI_KEY: ${RAPIDAPI_KEY:-}
+      RAPIDAPI_HOST: ${RAPIDAPI_HOST:-free-football-api-data.p.rapidapi.com}
+      THE_ODDS_API_KEY: ${THE_ODDS_API_KEY:-}
+      THE_ODDS_API_BASE_URL: ${THE_ODDS_API_BASE_URL:-https://api.the-odds-api.com}
+      THE_ODDS_API_REGIONS: ${THE_ODDS_API_REGIONS:-eu}
+      THE_ODDS_API_MARKETS: ${THE_ODDS_API_MARKETS:-h2h,spreads,totals}
+      THE_ODDS_API_CACHE_TTL: ${THE_ODDS_API_CACHE_TTL:-300}
     depends_on:
       db:
         condition: service_healthy

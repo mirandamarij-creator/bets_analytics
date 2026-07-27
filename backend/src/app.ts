@@ -7,6 +7,7 @@ import { DbService } from './services/db.service';
 import { CacheService } from './services/cache.service';
 import { EspnApiClient } from './clients/espn-api.client';
 import { FootballApiClient } from './clients/football-api.client';
+import { TheOddsApiClient } from './clients/the-odds-api.client';
 import { LeagueRepository } from './repositories/league.repository';
 import { EventRepository } from './repositories/event.repository';
 import { EspnService } from './services/espn.service';
@@ -31,12 +32,27 @@ async function main() {
     config.rapidApiKey,
     config.rapidApiHost,
   );
+  const oddsApiClient = config.theOddsApiKey
+    ? new TheOddsApiClient(
+        config.theOddsApiBaseUrl,
+        config.theOddsApiKey,
+        config.theOddsApiRegions,
+        config.theOddsApiMarkets,
+      )
+    : undefined;
 
   await db.init();
 
   const leagueRepo = new LeagueRepository(db);
   const eventRepo = new EventRepository(db);
-  const espnService = new EspnService(cache, leagueRepo, eventRepo, apiClient, footballApiClient);
+  const espnService = new EspnService(
+    cache,
+    leagueRepo,
+    eventRepo,
+    apiClient,
+    footballApiClient,
+    oddsApiClient,
+  );
 
   const leagueController = createLeagueController(leagueRepo);
   const router = createRouter(
@@ -51,7 +67,8 @@ async function main() {
 
   app.listen(config.port, () => {
     console.log(`Server started on port ${config.port}`);
-    console.log(`Supported leagues: ${config.footballLeagues.map((l: any) => `${l.shortName} (${l.league})`).join(', ')}`);
+    console.log(`Supported leagues: ${config.footballLeagues.map((l) => `${l.shortName} (${l.league})`).join(', ')}`);
+    console.log(`The Odds API: ${oddsApiClient ? 'enabled' : 'disabled'}`);
   });
 }
 

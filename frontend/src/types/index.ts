@@ -23,7 +23,8 @@ export interface EspnEvent {
 
 export interface Odds {
   id: number; event_id: number; provider: string;
-  moneyline_home: number | null; moneyline_away: number | null;
+  moneyline_home: number | null; moneyline_draw: number | null;
+  moneyline_away: number | null;
   spread_home: number | null; spread_away: number | null;
   over_under: number | null; over_under_line: number | null;
   captured_at: string;

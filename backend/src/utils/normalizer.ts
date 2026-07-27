@@ -42,6 +42,7 @@ export function normalizeScoreboard(raw: any, leagueSlug: string, leagueAbbr: st
     const odds: NormalizedOdds[] = rawOdds.map((o: any) => ({
       provider: o.provider?.name || 'unknown',
       moneylineHome: o.homeTeamOdds?.moneyLine ?? null,
+      moneylineDraw: o.drawOdds?.moneyLine ?? null,
       moneylineAway: o.awayTeamOdds?.moneyLine ?? null,
       spreadHome: o.homeTeamOdds?.spreadOdds ?? null,
       spreadAway: o.awayTeamOdds?.spreadOdds ?? null,
