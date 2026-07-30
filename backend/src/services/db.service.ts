@@ -6,7 +6,20 @@ export class DbService implements IDatabase {
   private pool: Pool;
 
   constructor(databaseUrl: string) {
-    this.pool = new Pool({ connectionString: databaseUrl });
+    const useSsl =
+      process.env.DB_SSL === 'true' ||
+      databaseUrl.includes('supabase.co') ||
+      databaseUrl.includes('pooler.supabase.com');
+
+    this.pool = new Pool({
+      connectionString: databaseUrl,
+      ssl: useSsl
+        ? {
+            rejectUnauthorized: false,
+          }
+        : undefined,
+    });
+
     this.pool.on('error', (err) => console.error('DbService: pool error', err));
   }
 
